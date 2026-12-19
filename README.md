@@ -98,9 +98,32 @@ The ERD illustrates the three tables, their keys and fields, and the relationshi
 
 **Explanation:** For each event, the subquery looks for any booking with the same `event_id`. `NOT EXISTS` returns the event only when there is no matching booking at all. This means an event with cancelled bookings is still considered to have booking history.
 
-
 ### Query 3: Available Tech Events (WHERE, AND, ORDER BY)
 
 **Requirement:** Find tech events with at least one seat available and a start time on or after February 1, 2027 at 09:00 in Dhaka.
 
 **Explanation:** The `WHERE` clause combines `category = 'tech'`, `available_seats > 0`, and `date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'` using `AND`. The fixed timezone-aware cutoff is not based on the current date. `ORDER BY date, id` sorts by event start time and then by ID, both ascending.
+
+**Requirement:** Show events with more than two confirmed bookings, including the number of confirmed bookings, total tickets sold, and revenue. Sort by highest revenue, then lowest event ID.
+
+**Explanation:** `INNER JOIN` connects events to their bookings. `WHERE b.status = 'confirmed'` removes cancelled bookings before aggregation. `GROUP BY e.id` groups by the event primary key, so different events sharing a title remain separate. PostgreSQL permits selecting `e.title` because it is functionally dependent on the grouped primary key. `COUNT(b.id)` counts confirmed bookings, `SUM(b.tickets_booked)` totals tickets, and `SUM(b.total_price)` calculates revenue using stored booking totals. `HAVING COUNT(b.id) > 2` keeps only qualifying event groups. `ORDER BY revenue DESC, event_id ASC` applies the required ranking.
+
+## Key Features
+
+- Three-table relational model with primary and foreign keys
+- Organizer and attendee roles
+- Event capacity and availability constraints
+- Multiple-ticket bookings and preserved cancellation history
+- Historical booking-price snapshots
+- Timestamp fields for record tracking (automatic update requires additional logic)
+- SQL reporting requirements covering joins, existence checks, filtering, and aggregation
+
+## Viva Video
+
+**Video link:** [Add your publicly accessible Google Drive or unlisted YouTube link here]
+
+The viva covers primary keys, foreign keys, WHERE vs HAVING, and INNER JOIN vs LEFT JOIN.
+
+## Conclusion
+
+EventHive models the core data needed for event creation and ticket booking in PostgreSQL. Its relationships support booking-history and sales reports, while its constraints and documented business rules help preserve data consistency.
