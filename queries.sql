@@ -19,3 +19,24 @@ FROM
     INNER JOIN users AS u ON u.id = b.attendee_id
 ORDER BY
     b.id ASC;
+
+-- Query 2
+-- Events with no booking history, including no cancelled bookings.
+-- NOT EXISTS excludes an event if any booking record references it.
+SELECT
+    e.id AS event_id,
+    e.title AS title,
+    e.category AS category
+FROM
+    events AS e
+WHERE
+    NOT EXISTS (
+        SELECT
+            1
+        FROM
+            bookings b
+        WHERE
+            e.id = b.event_id
+    )
+ORDER BY
+    e.id;

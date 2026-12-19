@@ -91,3 +91,9 @@ The ERD illustrates the three tables, their keys and fields, and the relationshi
 **Requirement:** Return each booking's ID, attendee name, event ID, event title, number of tickets, original total, and status. Include cancelled bookings and sort by booking ID ascending.
 
 **Explanation:** `bookings b` is joined to `events e` using `b.event_id = e.id` and to `users u` using `b.attendee_id = u.id`. Both joins are `INNER JOIN`s. There is no status filter, so cancelled bookings remain in the history. `ORDER BY b.id ASC`.
+
+### Query 2: Events Without Booking History (NOT EXISTS)
+
+**Requirement:** Return the ID, title, and category of events that have never had a booking, ordered by event ID ascending.
+
+**Explanation:** For each event, the subquery looks for any booking with the same `event_id`. `NOT EXISTS` returns the event only when there is no matching booking at all. This means an event with cancelled bookings is still considered to have booking history.
