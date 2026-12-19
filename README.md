@@ -85,3 +85,9 @@ Stores each ticket reservation, including cancelled reservations retained for hi
 [View the EventHive ERD on DrawSQL](https://drawsql.app/teams/abdur-rahim/diagrams/eventhive)
 
 The ERD illustrates the three tables, their keys and fields, and the relationships between them.
+
+### Query 1: Booking History (INNER JOIN)
+
+**Requirement:** Return each booking's ID, attendee name, event ID, event title, number of tickets, original total, and status. Include cancelled bookings and sort by booking ID ascending.
+
+**Explanation:** `bookings b` is joined to `events e` using `b.event_id = e.id` and to `users u` using `b.attendee_id = u.id`. Both joins are `INNER JOIN`s. There is no status filter, so cancelled bookings remain in the history. `ORDER BY b.id ASC`.
