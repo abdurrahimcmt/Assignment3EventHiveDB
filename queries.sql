@@ -40,3 +40,21 @@ WHERE
     )
 ORDER BY
     e.id;
+
+-- Query 3
+-- Tech events with available seats starting on or after 1 February 2027,
+-- 09:00 Dhaka time (+06). Sort by event start time, then event ID.
+SELECT
+    id AS event_id,
+    title AS title,
+    available_seats AS available_seats,
+    price AS price
+FROM
+    events
+WHERE
+    category = 'tech'
+    AND available_seats > 0
+    AND date >= timestamptz '2027-02-01 09:00:00+06'
+ORDER BY
+    date,
+    id;
