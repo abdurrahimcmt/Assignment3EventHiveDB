@@ -66,7 +66,7 @@ Stores each ticket reservation, including cancelled reservations retained for hi
 | `event_id`       | `INTEGER`                         | Required, foreign key to `events(id)`                  |
 | `attendee_id`    | `INTEGER`                         | Required, foreign key to `users(id)`; either user role |
 | `tickets_booked` | `INTEGER`                         | Required, greater than 0                               |
-| `total_price`    | `NUMERIC(20,2)`                   | Required, at least 0; fixed at booking time            |
+| `total_price`    | `NUMERIC(8,2)`                    | Required, at least 0; fixed at booking time            |
 | `status`         | `ENUM` (`confirmed`, `cancelled`) | Required, default `confirmed`                          |
 | `created_at`     | `TIMESTAMPTZ`                     | Required, default `NOW()`                              |
 | `updated_at`     | `TIMESTAMPTZ`                     | Required, default `NOW()`; refresh on update           |
@@ -103,6 +103,8 @@ The ERD illustrates the three tables, their keys and fields, and the relationshi
 **Requirement:** Find tech events with at least one seat available and a start time on or after February 1, 2027 at 09:00 in Dhaka.
 
 **Explanation:** The `WHERE` clause combines `category = 'tech'`, `available_seats > 0`, and `date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'` using `AND`. The fixed timezone-aware cutoff is not based on the current date. `ORDER BY date, id` sorts by event start time and then by ID, both ascending.
+
+### Query 4: Ticket Sales and Revenue (WHERE, GROUP BY, HAVING, COUNT, SUM)
 
 **Requirement:** Show events with more than two confirmed bookings, including the number of confirmed bookings, total tickets sold, and revenue. Sort by highest revenue, then lowest event ID.
 
