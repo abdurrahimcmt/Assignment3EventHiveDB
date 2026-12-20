@@ -120,10 +120,8 @@ The ERD illustrates the three tables, their keys and fields, and the relationshi
 
 ## Viva Video
 
-**Video link:** [Add your publicly accessible Google Drive or unlisted YouTube link here]
-
-The viva covers primary keys, foreign keys, WHERE vs HAVING, and INNER JOIN vs LEFT JOIN.
+**Video link:** (https://drive.google.com/drive/folders/1fJxnjvo_H5vhPJN9vXWApZKHRr2p2Mro?usp=sharing)
 
 ## Conclusion
 
-EventHive models the core data needed for event creation and ticket booking in PostgreSQL. Its relationships support booking-history and sales reports, while its constraints and documented business rules help preserve data consistency.
+EventHive structures the essential data required for event creation and ticket booking within PostgreSQL. Its relationships enable tracking of booking history and sales reports, while its constraints and documented business rules ensure data consistency.
